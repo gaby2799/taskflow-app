@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TaskFlow - Gestor de tareas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+    <header>
+        <p class="eyebrow">GESTOR DE TAREAS LOCAL</p>
+        <h1>TaskFlow</h1>
+        <p>Organiza tus pendientes, un día a la vez.</p>
+    </header>
+
+    {% for message in get_flashed_messages() %}
+        <div class="notice success" role="status">{{ message }}</div>
+    {% endfor %}
+
+    <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">{{ 'Editar tarea' if editing else 'Nueva tarea' }}</h2>
+        {% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+        <form method="post" action="{{ url_for('edit_task', task_id=editing.id) if editing else url_for('create_task') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="title">Título <span aria-hidden="true">*</span></label>
+            <input id="title" name="title" maxlength="160" required value="{{ form.title }}">
+            <label for="description">Descripción</label>
+            <textarea id="description" name="description" maxlength="2000" rows="3">{{ form.description }}</textarea>
+            <div class="form-row">
+                <div>
+                    <label for="priority">Prioridad</label>
+                    <select id="priority" name="priority">
+                        {% for priority in ['baja', 'media', 'alta'] %}
+                            <option value="{{ priority }}" {{ 'selected' if form.priority == priority else '' }}>{{ priority|capitalize }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="due_date">Fecha límite</label>
+                    <input id="due_date" type="date" name="due_date" value="{{ form.due_date or '' }}">
+                </div>
+            </div>
+            <div class="actions">
+                <button type="submit">{{ 'Guardar cambios' if editing else 'Crear tarea' }}</button>
+                {% if editing %}<a class="button secondary" href="{{ url_for('index') }}">Cancelar</a>{% endif %}
+            </div>
+        </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-title">
+        <h2 id="list-title">Mis tareas</h2>
+        <div class="summary" aria-label="Resumen de todas las tareas">
+            <span>Total: <strong>{{ counts.total }}</strong></span>
+            <span>Pendientes: <strong>{{ counts.pending }}</strong></span>
+            <span>Completadas: <strong>{{ counts.completed }}</strong></span>
+        </div>
+        <form method="get" action="{{ url_for('index') }}" class="filters">
+            <div>
+                <label for="q">Buscar</label>
+                <input id="q" name="q" value="{{ query }}" placeholder="Título o descripción">
+            </div>
+            <div>
+                <label for="state">Estado</label>
+                <select id="state" name="state">
+                    <option value="todas" {{ 'selected' if state == 'todas' else '' }}>Todas</option>
+                    <option value="pendientes" {{ 'selected' if state == 'pendientes' else '' }}>Pendientes</option>
+                    <option value="completadas" {{ 'selected' if state == 'completadas' else '' }}>Completadas</option>
+                </select>
+            </div>
+            <button type="submit">Filtrar</button>
+            <a class="button secondary" href="{{ url_for('index') }}">Limpiar</a>
+        </form>
+        {% if tasks %}
+            <ul class="task-list">
+                {% for task in tasks %}
+                    <li class="task">
+                        <div class="task-content">
+                            <h3 class="{{ 'completed' if task.completed else '' }}">{{ task.title }}</h3>
+                            {% if task.description %}<p class="description">{{ task.description }}</p>{% endif %}
+                            <p class="meta">
+                                <span class="badge {{ task.priority }}">Prioridad {{ task.priority }}</span>
+                                <span>{{ 'Completada' if task.completed else 'Pendiente' }}</span>
+                                {% if task.due_date %}<span>Fecha límite: {{ task.due_date }}</span>{% endif %}
+                            </p>
+                        </div>
+                        <div class="actions">
+                            <form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="secondary" type="submit">{{ 'Marcar pendiente' if task.completed else 'Completar' }}</button>
+                            </form>
+                            <a class="button secondary" href="{{ url_for('edit_task', task_id=task.id) }}">Editar</a>
+                            <a class="button danger" href="{{ url_for('delete_task', task_id=task.id) }}">Eliminar</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">No hay tareas que coincidan. ¡Añade una o cambia los filtros!</p>
+        {% endif %}
+    </section>
+</main>
+</body>
+</html>
