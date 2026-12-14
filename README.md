@@ -36,11 +36,22 @@ ejecutar `.\.venv\Scripts\python.exe app.py` desde la carpeta del proyecto.
 
 La base de datos se crea automáticamente en `instance\taskflow.sqlite3`.
 Conserva ese archivo para respaldar tus tareas. Si se elimina, se perderán.
-Para ejecutar las pruebas automáticas:
+
+## Pruebas automáticas
+
+Instala las dependencias con el comando de instalación anterior. Para ejecutar
+todas las pruebas, incluidas las existentes de `unittest`, usa:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest -v
+.\.venv\Scripts\python.exe -m pytest -v
 ```
+
+Las pruebas nuevas de `tests\` usan los fixtures `app` y `client` definidos
+en `tests\conftest.py`. Cada prueba recibe una base SQLite independiente en
+`tmp_path`; no se usa la base de datos de tareas reales. Las pruebas previas
+de `test_app.py` conservan su propio aislamiento con `TemporaryDirectory`.
+La suite comprueba creación, persistencia, listado, edición, cambio de estado,
+eliminación, validación y renderizado seguro de caracteres especiales.
 
 ## Comprobar el diseño adaptable
 
