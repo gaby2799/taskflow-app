@@ -42,6 +42,14 @@ Para ejecutar las pruebas automáticas:
 .\.venv\Scripts\python.exe -m unittest -v
 ```
 
+## Comprobar el diseño adaptable
+
+En el navegador, abre las herramientas de desarrollador con `F12` y activa
+la barra de dispositivos con `Ctrl+Shift+M`. Prueba anchos de 360, 480, 768 y
+1280 píxeles. Revisa formularios, filtros y tareas con textos largos; abre
+**Eliminar** para comprobar la pantalla de confirmación y usa **Cancelar**
+para conservar la tarea. No debe aparecer desplazamiento horizontal de página.
+
 ## Alcance
 
 Es una aplicación para uso local, sin cuentas ni autenticación. No la expongas

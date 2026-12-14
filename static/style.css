@@ -1,50 +1,157 @@
 :root {
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: #17233b;
-    background: #f3f5fa;
+    color: #1b2b42;
+    background: #f2f4f7;
+    line-height: 1.5;
+    color-scheme: light;
 }
+
 * { box-sizing: border-box; }
-body { margin: 0; }
-.container { width: min(960px, 100% - 32px); margin: 40px auto; }
-header { margin-bottom: 24px; }
-h1 { margin: 0; font-size: 2.3rem; }
-h2 { margin: 0 0 20px; font-size: 1.3rem; }
-header p { color: #53627a; }
-.eyebrow { color: #4a54b7; font-weight: 700; font-size: .75rem; letter-spacing: .12em; }
-.panel { background: white; border: 1px solid #e0e5ef; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-label { display: block; font-weight: 600; margin: 14px 0 6px; }
-input, textarea, select { font: inherit; width: 100%; padding: 10px; border: 1px solid #b9c3d2; border-radius: 6px; background: white; color: inherit; }
-textarea { resize: vertical; }
-input:focus, textarea:focus, select:focus, button:focus-visible, a:focus-visible { outline: 3px solid #8e9df1; outline-offset: 2px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-form > .actions { margin-top: 20px; }
-button, .button { display: inline-block; font: inherit; font-weight: 600; text-decoration: none; text-align: center; background: #4654bb; color: white; border: 1px solid #4654bb; border-radius: 6px; padding: 9px 13px; cursor: pointer; }
+
+body {
+    margin: 0;
+    border-top: 5px solid #20385c;
+    background: linear-gradient(180deg, #e8edf4 0, #f2f4f7 300px);
+    min-height: 100vh;
+}
+
+.container {
+    width: min(100% - 32px, 1040px);
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 48px) 0;
+}
+
+header {
+    margin-bottom: 28px;
+    padding-left: 18px;
+    border-left: 4px solid #b27b32;
+}
+
+h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere; }
+h1 { margin: 0; color: #172f51; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.025em; }
+h2 { margin: 0 0 20px; color: #20385c; font-size: 1.3rem; }
+header p { margin: 8px 0 0; color: #465a70; }
+header .eyebrow { margin: 0 0 6px; color: #72501e; font-weight: 700; font-size: .75rem; letter-spacing: .1em; }
+
+.panel {
+    min-width: 0;
+    margin-bottom: 20px;
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid #d5dde7;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(24, 43, 67, .06);
+    overflow-wrap: anywhere;
+}
+
+label { display: block; margin: 16px 0 6px; font-size: .93rem; font-weight: 650; color: #243a56; }
+input, textarea, select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #9aaabd;
+    border-radius: 6px;
+    background: #fff;
+    color: #1b2b42;
+    font: inherit;
+}
+input::placeholder { color: #5b6d80; opacity: 1; }
+textarea { min-height: 90px; resize: vertical; }
+input:focus, textarea:focus, select:focus, button:focus-visible, a:focus-visible {
+    outline: 3px solid #b27b32;
+    outline-offset: 2px;
+}
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+form > .actions { margin-top: 22px; }
+
+button, .button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid #20385c;
+    border-radius: 6px;
+    background: #20385c;
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
 button:hover, .button:hover { filter: brightness(.92); }
-.secondary { color: #34446a; background: white; border-color: #b9c3d2; }
-.danger { color: #a52c3b; background: white; border-color: #dcaeb4; }
-.summary { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 12px; margin-bottom: 20px; border-radius: 6px; background: #f3f5fa; color: #34446a; }
+.secondary { color: #20385c; background: #fff; border-color: #9aaabd; }
+.danger { color: #873e28; background: #fff8f4; border-color: #c78870; }
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.summary span {
+    padding: 12px;
+    border: 1px solid #dbe3ec;
+    border-radius: 8px;
+    background: #f5f7fa;
+    color: #344b65;
+    font-size: .9rem;
+}
+.summary strong { display: block; color: #20385c; font-size: 1.35rem; line-height: 1.3; }
+.summary span:last-child strong { color: #276046; }
+
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
-.filters > div { flex: 1 1 180px; }
+.filters > div { flex: 1 1 180px; min-width: 0; }
 .filters label { margin-top: 0; }
-.task-list { list-style: none; padding: 0; margin: 20px 0 0; }
-.task { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-top: 1px solid #e5e9f1; }
-.task-content { min-width: 0; overflow-wrap: anywhere; }
-.task h3 { margin: 0 0 8px; font-size: 1.05rem; }
-.completed { text-decoration: line-through; color: #758197; }
-.description { white-space: pre-wrap; margin: 8px 0; }
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #5a6780; font-size: .85rem; margin: 0; }
-.badge { border-radius: 20px; padding: 3px 9px; background: #e8ecf5; }
-.badge.alta { color: #9c2735; background: #fce8ea; }
-.badge.media { color: #805700; background: #fff3d4; }
-.badge.baja { color: #24633b; background: #e3f5e8; }
-.notice { padding: 12px; border-radius: 6px; margin-bottom: 16px; }
-.success { color: #205b36; background: #e3f5e8; }
-.error { color: #922c38; background: #fce8ea; }
-.empty { color: #5a6780; margin: 24px 0 0; }
-@media (max-width: 600px) {
-    .container { margin: 24px auto; }
+.task-list { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.task {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #dbe3ec;
+    border-left: 4px solid #71849c;
+    border-radius: 8px;
+    background: #fff;
+}
+.task-content { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.task h3 { margin: 0 0 8px; color: #20385c; font-size: 1.05rem; }
+.task h3.completed { color: #35604c; text-decoration: line-through; }
+.description { margin: 8px 0 12px; white-space: pre-wrap; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; color: #465a70; font-size: .875rem; }
+.badge { padding: 4px 9px; border-radius: 20px; background: #e8edf4; font-weight: 650; }
+.badge.alta { color: #813b24; background: #fbeade; }
+.badge.media { color: #704d11; background: #f9f0d7; }
+.badge.baja { color: #285d43; background: #e2f1e7; }
+.task .actions { flex: 0 1 auto; align-content: flex-start; justify-content: flex-end; }
+.task .actions form { margin: 0; }
+
+.notice { margin-bottom: 16px; padding: 12px 14px; border-radius: 6px; overflow-wrap: anywhere; }
+.success { color: #20583c; background: #e3f2e8; border: 1px solid #b4d9c0; }
+.error { color: #813b24; background: #fbeade; border: 1px solid #e8c0ab; }
+.empty { margin: 24px 0 0; color: #465a70; }
+
+@media (max-width: 700px) {
+    .task { flex-direction: column; gap: 14px; }
+    .task .actions { justify-content: flex-start; }
+}
+
+@media (max-width: 480px) {
+    .container { width: calc(100% - 28px); padding: 24px 0; }
+    header { margin-bottom: 22px; }
     .panel { padding: 18px; }
-    .form-row { grid-template-columns: 1fr; gap: 0; }
-    .task { flex-direction: column; }
+    .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .summary span { padding: 8px; font-size: .8rem; }
+    .summary span:last-child { grid-column: 1 / -1; }
+    .filters > div { flex-basis: 100%; }
+    .filters button, .filters > .button { flex: 1 1 0; }
+    .task { padding: 14px; }
+    .task .actions > form, .task .actions > .button { flex: 1 1 auto; }
+    .task .actions form button { width: 100%; }
 }
